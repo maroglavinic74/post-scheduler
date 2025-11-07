@@ -1,12 +1,18 @@
-<div>
-  <%= link_to "← Back to Posts", posts_path %> | 
-  <%= link_to "Edit", edit_post_path(@post) %>
-</div>
+<div class="container">
+  <% if notice %>
+    <div class="notice"><%= notice %></div>
+  <% end %>
 
-<h1><%= @post.title %></h1>
+  <div class="actions">
+    <%= link_to "← Back to Posts", posts_path %> | 
+    <%= link_to "Edit", edit_post_path(@post) %>
+  </div>
 
-<p><small>Published: <%= @post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+  <h1><%= @post.title %></h1>
 
-<div>
-  <%= simple_format(@post.content) %>
+  <p><small>Published: <%= @post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+
+  <div>
+    <%= simple_format(@post.content) %>
+  </div>
 </div>

@@ -14,9 +14,7 @@ class PostsController < ApplicationController
 
   def create
     @post = Post.new(post_params)
-    
-    # If published_at is not set, set it to now (publish immediately)
-    @post.published_at ||= Time.current if @post.published_at.blank?
+    @post.published_at ||= Time.current
 
     if @post.save
       redirect_to @post, notice: "Post was successfully created."
