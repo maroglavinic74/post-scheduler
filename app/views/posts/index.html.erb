@@ -1,0 +1,17 @@
+<h1>Blog Posts</h1>
+
+<%= link_to "New Post", new_post_path %>
+
+<% if @posts.any? %>
+  <ul>
+    <% @posts.each do |post| %>
+      <li>
+        <h2><%= link_to post.title, post %></h2>
+        <p><%= truncate(post.content, length: 150) %></p>
+        <p><small>Published: <%= post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No posts yet. <%= link_to "Create your first post", new_post_path %>!</p>
+<% end %>
