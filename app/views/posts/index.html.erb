@@ -1,29 +1,36 @@
 <div class="container">
-  <h1>Blog Posts</h1>
+  <div class="page-header">
+    <h1>Blog Posts</h1>
+    <% if @posts.any? %>
+      <span class="post-count-badge"><%= @posts.count %> <%= @posts.count == 1 ? 'post' : 'posts' %></span>
+    <% end %>
+  </div>
 
   <% if notice %>
     <div class="notice"><%= notice %></div>
   <% end %>
 
-  <div class="actions">
-    <%= link_to "New Post", new_post_path %>
-  </div>
-
   <% if @posts.any? %>
-    <ul>
+    <ul class="post-list">
       <% @posts.each do |post| %>
-        <li>
+        <li class="post-item">
           <h2><%= link_to post.title, post %></h2>
-          <p><%= truncate(post.content, length: 150) %></p>
-          <p><small>Published: <%= post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+          <p class="post-excerpt"><%= truncate(post.content, length: 200) %></p>
+          <div class="post-footer">
+            <small>Published: <%= post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small>
+          </div>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <% if @all_posts_count && @all_posts_count > 0 %>
-      <p>You have <%= @all_posts_count %> post(s), but none are published yet. <%= link_to "Create a new post", new_post_path %> or edit existing posts to set a publish date.</p>
-    <% else %>
-      <p>No posts yet. <%= link_to "Create your first post", new_post_path %>!</p>
-    <% end %>
+    <div class="empty-state">
+      <% if @all_posts_count && @all_posts_count > 0 %>
+        <p>You have <%= @all_posts_count %> post(s), but none are published yet.</p>
+        <p><%= link_to "Create a new post", new_post_path, class: "btn" %> or edit existing posts to set a publish date.</p>
+      <% else %>
+        <p>No posts yet.</p>
+        <p><%= link_to "Create your first post", new_post_path, class: "btn" %>!</p>
+      <% end %>
+    </div>
   <% end %>
 </div>

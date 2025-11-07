@@ -4,15 +4,17 @@
   <% end %>
 
   <div class="actions">
-    <%= link_to "← Back to Posts", posts_path %> | 
-    <%= link_to "Edit", edit_post_path(@post) %>
+    <%= link_to "← Back to Posts", posts_path, class: "btn-secondary" %> 
+    <%= link_to "✏️ Edit", edit_post_path(@post), class: "btn" %>
   </div>
 
   <h1><%= @post.title %></h1>
 
-  <p><small>Published: <%= @post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small></p>
+  <div class="post-meta">
+    <small>📅 Published: <%= @post.published_at.strftime("%B %d, %Y at %I:%M %p") %></small>
+  </div>
 
-  <div>
+  <div class="post-content">
     <%= simple_format(@post.content) %>
   </div>
 </div>
