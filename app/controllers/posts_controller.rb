@@ -43,14 +43,14 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params = params.require(:post).permit(:title, :content, :published_at)
-    if params[:published_at].present?
+    permitted = params.require(:post).permit(:title, :content, :published_at)
+    if permitted[:published_at].present?
       begin
-        params[:published_at] = Time.zone.parse(params[:published_at])
+        permitted[:published_at] = Time.zone.parse(permitted[:published_at])
       rescue
-        params[:published_at] = nil
+        permitted[:published_at] = nil
       end
     end
-    params
+    permitted
   end
 end
