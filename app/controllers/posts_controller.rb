@@ -3,6 +3,8 @@ class PostsController < ApplicationController
 
   def index
     @posts = Post.published.order(published_at: :desc)
+    @all_posts_count = Post.count
+    @published_count = @posts.count
   end
 
   def show
@@ -14,7 +16,7 @@ class PostsController < ApplicationController
 
   def create
     @post = Post.new(post_params)
-    @post.published_at ||= Time.current
+    @post.published_at = Time.current if @post.published_at.blank?
 
     if @post.save
       redirect_to @post, notice: "Post was successfully created."
@@ -41,6 +43,14 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.require(:post).permit(:title, :content, :published_at)
+    params = params.require(:post).permit(:title, :content, :published_at)
+    if params[:published_at].present?
+      begin
+        params[:published_at] = Time.zone.parse(params[:published_at])
+      rescue
+        params[:published_at] = nil
+      end
+    end
+    params
   end
 end

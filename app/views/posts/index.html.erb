@@ -20,6 +20,10 @@
       <% end %>
     </ul>
   <% else %>
-    <p>No posts yet. <%= link_to "Create your first post", new_post_path %>!</p>
+    <% if @all_posts_count && @all_posts_count > 0 %>
+      <p>You have <%= @all_posts_count %> post(s), but none are published yet. <%= link_to "Create a new post", new_post_path %> or edit existing posts to set a publish date.</p>
+    <% else %>
+      <p>No posts yet. <%= link_to "Create your first post", new_post_path %>!</p>
+    <% end %>
   <% end %>
 </div>
